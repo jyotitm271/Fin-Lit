@@ -1,0 +1,12 @@
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4
+djangorestframework-simplejwt>=5.5,<6
+psycopg[binary]>=3.2,<4
+django-cors-headers>=4.7,<5
+django-filter>=25.1
+drf-spectacular>=0.28,<1
+bcrypt>=4.2,<5
+qrcode>=8.0
+pillow>=11.0
+# only needed for: manage.py migrate_from_mysql
+PyMySQL>=1.1

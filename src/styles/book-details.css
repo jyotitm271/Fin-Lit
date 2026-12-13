@@ -1,0 +1,385 @@
+.page-book-details {
+  min-height: 100vh;
+
+
+        & {
+            background: #faf9ff;
+        }
+
+
+        /* ================= BOOK DETAILS ================= */
+
+        .details-section {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+        }
+
+
+        .details-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(38, 25, 91, 0.08);
+        }
+
+
+        /* ================= IMAGE ================= */
+
+        .book-image-box {
+            min-height: 520px;
+            background: #f1edff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+
+        .book-image-box img {
+            width: 100%;
+            height: 520px;
+            object-fit: contain;
+        }
+
+
+        .image-placeholder {
+            text-align: center;
+            color: #6d3df5;
+        }
+
+
+        .image-placeholder i {
+            font-size: 120px;
+        }
+
+
+        .image-placeholder p {
+            color: #625f70;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+
+        /* ================= CONTENT ================= */
+
+        .book-label {
+            display: inline-block;
+            background: #f1edff;
+            color: #6d3df5;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+
+        .book-title {
+            font-family: "Sora", sans-serif;
+            color: #17152b;
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+
+        .author {
+            color: #625f70;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+
+        .price {
+            color: #6d3df5;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+
+        .stock-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+
+        .stock-available {
+            background: #edf9f2;
+            color: #16834d;
+        }
+
+
+        .stock-low {
+            background: #fff8e8;
+            color: #a66a00;
+        }
+
+
+        .stock-soldout {
+            background: #fff0f0;
+            color: #c62828;
+        }
+
+
+        .description {
+            color: #625f70;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+
+        /* ================= INFO ================= */
+
+        .book-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+
+        .info-item {
+            background: #faf9ff;
+            padding: 14px;
+            border-radius: 12px;
+        }
+
+
+        .info-item small {
+            display: block;
+            color: #8a8697;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+
+        .info-item strong {
+            color: #17152b;
+            font-size: 14px;
+        }
+
+
+        /* ================= QUANTITY ================= */
+
+        .quantity-label {
+            color: #17152b;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+
+        .quantity-box {
+            display: flex;
+            width: 150px;
+            height: 46px;
+            border: 1px solid #e4e0ef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+
+        .quantity-box button {
+            width: 45px;
+            border: none;
+            background: #f5f2fc;
+            color: #6d3df5;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+
+        .quantity-box button:hover {
+            background: #ece7fb;
+        }
+
+
+        .quantity-box input {
+            width: 60px;
+            border: none;
+            text-align: center;
+            outline: none;
+            font-weight: 600;
+            color: #17152b;
+        }
+
+
+        /* ================= ACTIONS ================= */
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+
+        .add-cart-btn,
+        .buy-now-btn {
+            flex: 1;
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+
+        .add-cart-btn {
+            border: none;
+            background: #6d3df5;
+            color: #ffffff;
+        }
+
+
+        .add-cart-btn:hover {
+            background: #5425d6;
+        }
+
+
+        .buy-now-btn {
+            border: 1px solid #6d3df5;
+            background: #ffffff;
+            color: #6d3df5;
+        }
+
+
+        .buy-now-btn:hover {
+            background: #f1edff;
+        }
+
+
+        .action-buttons button:disabled {
+            background: #d7d3e2;
+            color: #777383;
+            border-color: #d7d3e2;
+            cursor: not-allowed;
+        }
+
+
+        /* ================= BACK ================= */
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #6d3df5;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+
+        .back-link:hover {
+            color: #5425d6;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .user-name {
+            font-weight: 600;
+            color: #17152b;
+        }
+
+
+        .logout-btn {
+            border: none;
+            background: transparent;
+            color: #d9534f;
+            font-weight: 600;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+
+        .logout-btn:hover {
+            color: #b52b27;
+        }
+
+
+        /* ================= NOT FOUND ================= */
+
+        .not-found {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+
+        .not-found i {
+            font-size: 70px;
+            color: #c9c2dd;
+        }
+
+
+        .not-found h2 {
+            font-family: "Sora", sans-serif;
+            color: #17152b;
+            margin-top: 20px;
+        }
+
+
+        .not-found p {
+            color: #625f70;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 991px) {
+
+            .book-image-box {
+                min-height: 400px;
+                margin-bottom: 30px;
+            }
+
+
+            .book-image-box img {
+                height: 400px;
+            }
+
+        }
+
+
+        @media (max-width: 576px) {
+
+            .details-section {
+                padding: 95px 0 50px;
+            }
+
+
+            .details-card {
+                padding: 22px;
+            }
+
+
+            .book-title {
+                font-size: 29px;
+            }
+
+
+            .book-image-box {
+                min-height: 330px;
+            }
+
+
+            .book-image-box img {
+                height: 330px;
+            }
+
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+        }
+
+    
+}

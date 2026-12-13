@@ -1,0 +1,1319 @@
+openapi: 3.0.3
+info:
+  title: FinLit API
+  version: 2.0.0
+paths:
+  /api/admin/customers:
+    get:
+      operationId: admin_customers_retrieve
+      tags:
+      - admin
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/admin/dashboard:
+    get:
+      operationId: admin_dashboard_retrieve
+      tags:
+      - admin
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/admin/grievances:
+    get:
+      operationId: admin_grievances_retrieve
+      parameters:
+      - in: query
+        name: search
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/admin/grievances/{grievance_id}:
+    patch:
+      operationId: admin_grievances_partial_update
+      parameters:
+      - in: path
+        name: grievance_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedRespond'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/admin/orders:
+    get:
+      operationId: admin_orders_retrieve
+      parameters:
+      - in: query
+        name: paymentStatus
+        schema:
+          type: string
+      - in: query
+        name: search
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/admin/orders/{order_id}:
+    get:
+      operationId: admin_orders_retrieve_2
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - admin
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/admin/orders/{order_id}/status:
+    patch:
+      operationId: admin_orders_status_partial_update
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedStatus'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/admin/payments:
+    get:
+      operationId: admin_payments_retrieve
+      parameters:
+      - in: query
+        name: search
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/admin/payments/{reference}/reject:
+    post:
+      operationId: admin_payments_reject_create
+      parameters:
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectPayment'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/admin/payments/{reference}/verify:
+    post:
+      operationId: admin_payments_verify_create
+      parameters:
+      - in: path
+        name: reference
+        schema:
+          type: string
+        required: true
+      tags:
+      - admin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyPayment'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/admin/reports/{report_type}:
+    get:
+      operationId: admin_reports_retrieve
+      parameters:
+      - in: query
+        name: from
+        schema:
+          type: string
+      - in: path
+        name: report_type
+        schema:
+          type: string
+        required: true
+      - in: query
+        name: to
+        schema:
+          type: string
+      tags:
+      - admin
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/auth/admin/login:
+    post:
+      operationId: auth_admin_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/auth/login:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/auth/logout:
+    post:
+      operationId: auth_logout_create
+      description: Accepts the access token, the refresh token, or both (the access
+        token may have expired).
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/auth/me:
+    get:
+      operationId: auth_me_retrieve
+      tags:
+      - auth
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/auth/refresh:
+    post:
+      operationId: auth_refresh_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: {}
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/auth/register:
+    post:
+      operationId: auth_register_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/books:
+    get:
+      operationId: books_retrieve
+      description: GET is public (a stale token must not break browsing); writes need
+        an admin.
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+      - in: query
+        name: search
+        schema:
+          type: string
+      tags:
+      - books
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: books_create
+      description: GET is public (a stale token must not break browsing); writes need
+        an admin.
+      tags:
+      - books
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Book'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/books/{book_id}:
+    get:
+      operationId: books_retrieve_2
+      description: GET is public (a stale token must not break browsing); writes need
+        an admin.
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - books
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    put:
+      operationId: books_update
+      description: GET is public (a stale token must not break browsing); writes need
+        an admin.
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - books
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Book'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    delete:
+      operationId: books_destroy
+      description: GET is public (a stale token must not break browsing); writes need
+        an admin.
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - books
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/books/categories:
+    get:
+      operationId: books_categories_retrieve
+      description: GET is public (a stale token must not break browsing); writes need
+        an admin.
+      tags:
+      - books
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/cart:
+    get:
+      operationId: cart_retrieve
+      tags:
+      - cart
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    delete:
+      operationId: cart_destroy
+      tags:
+      - cart
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/cart/buy-now:
+    post:
+      operationId: cart_buy_now_create
+      tags:
+      - cart
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartAdd'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/cart/items:
+    post:
+      operationId: cart_items_create
+      tags:
+      - cart
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartAdd'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/cart/items/{book_id}:
+    put:
+      operationId: cart_items_update
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - cart
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartQuantity'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    delete:
+      operationId: cart_items_destroy
+      parameters:
+      - in: path
+        name: book_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - cart
+      security:
+      - bearerAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/cart/validate:
+    post:
+      operationId: cart_validate_create
+      tags:
+      - cart
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/grievances:
+    get:
+      operationId: grievances_retrieve
+      tags:
+      - grievances
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: grievances_create
+      tags:
+      - grievances
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateGrievance'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/grievances/{grievance_id}:
+    get:
+      operationId: grievances_retrieve_2
+      parameters:
+      - in: path
+        name: grievance_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - grievances
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/knowledge/books:
+    get:
+      operationId: knowledge_books_retrieve
+      description: General financial education; no customer data.
+      parameters:
+      - in: query
+        name: level
+        schema:
+          type: string
+      - in: query
+        name: limit
+        schema:
+          type: string
+      - in: query
+        name: page
+        schema:
+          type: string
+      - in: query
+        name: q
+        schema:
+          type: string
+      - in: query
+        name: topic
+        schema:
+          type: string
+      tags:
+      - knowledge
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/knowledge/books/{knowledge_id}:
+    get:
+      operationId: knowledge_books_retrieve_2
+      description: General financial education; no customer data.
+      parameters:
+      - in: path
+        name: knowledge_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - knowledge
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/knowledge/match-problem:
+    post:
+      operationId: knowledge_match_problem_create
+      description: General financial education; no customer data.
+      tags:
+      - knowledge
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Match'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/knowledge/pillars:
+    get:
+      operationId: knowledge_pillars_retrieve
+      description: General financial education; no customer data.
+      tags:
+      - knowledge
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/knowledge/problems:
+    get:
+      operationId: knowledge_problems_retrieve
+      description: General financial education; no customer data.
+      tags:
+      - knowledge
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/knowledge/problems/{problem_id}/books:
+    get:
+      operationId: knowledge_problems_books_retrieve
+      description: General financial education; no customer data.
+      parameters:
+      - in: path
+        name: problem_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - knowledge
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/knowledge/recommendations:
+    post:
+      operationId: knowledge_recommendations_create
+      description: General financial education; no customer data.
+      tags:
+      - knowledge
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Recommend'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/knowledge/topics:
+    get:
+      operationId: knowledge_topics_retrieve
+      description: General financial education; no customer data.
+      parameters:
+      - in: query
+        name: pillarId
+        schema:
+          type: string
+      tags:
+      - knowledge
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/orders:
+    get:
+      operationId: orders_retrieve
+      tags:
+      - orders
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: orders_create
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlaceOrder'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/orders/{order_id}:
+    get:
+      operationId: orders_retrieve_2
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/orders/{order_id}/cancel:
+    post:
+      operationId: orders_cancel_create
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/orders/{order_id}/payment:
+    get:
+      operationId: orders_payment_retrieve
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    post:
+      operationId: orders_payment_create
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitPayment'
+        required: true
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/orders/{order_id}/receipt:
+    get:
+      operationId: orders_receipt_retrieve
+      parameters:
+      - in: path
+        name: order_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - orders
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+components:
+  schemas:
+    Book:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 200
+          minLength: 2
+        author:
+          type: string
+          maxLength: 120
+          minLength: 2
+        genre:
+          type: string
+          maxLength: 60
+          minLength: 2
+        price:
+          type: number
+          format: double
+          maximum: 1000000
+          minimum: 0
+        stock:
+          type: integer
+          maximum: 1000000
+          minimum: 0
+        pages:
+          type: integer
+          maximum: 20000
+          minimum: 1
+          nullable: true
+        language:
+          type: string
+          nullable: true
+          default: ''
+          maxLength: 40
+        publicationYear:
+          type: integer
+          maximum: 2200
+          minimum: 1000
+          nullable: true
+        description:
+          type: string
+          nullable: true
+          default: ''
+          maxLength: 5000
+        image:
+          type: string
+          nullable: true
+          default: ''
+          maxLength: 600000
+      required:
+      - author
+      - genre
+      - name
+      - price
+      - stock
+    CartAdd:
+      type: object
+      properties:
+        bookId:
+          type: string
+        quantity:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 1
+      required:
+      - bookId
+    CartQuantity:
+      type: object
+      properties:
+        quantity:
+          type: integer
+          maximum: 1000
+          minimum: 1
+      required:
+      - quantity
+    CategoryEnum:
+      enum:
+      - Order
+      - Payment
+      - Delivery
+      - Book Quality
+      - Account
+      - Other
+      type: string
+      description: |-
+        * `Order` - Order
+        * `Payment` - Payment
+        * `Delivery` - Delivery
+        * `Book Quality` - Book Quality
+        * `Account` - Account
+        * `Other` - Other
+    CreateGrievance:
+      type: object
+      properties:
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        subject:
+          type: string
+          maxLength: 150
+          minLength: 3
+        message:
+          type: string
+          maxLength: 3000
+          minLength: 10
+        orderId:
+          type: string
+          nullable: true
+          default: ''
+      required:
+      - category
+      - message
+      - subject
+    Delivery:
+      type: object
+      properties:
+        fullName:
+          type: string
+          maxLength: 100
+          minLength: 2
+        phone:
+          type: string
+          maxLength: 25
+        address:
+          type: string
+          maxLength: 255
+          minLength: 5
+        city:
+          type: string
+          maxLength: 80
+          minLength: 2
+        notes:
+          type: string
+          nullable: true
+          default: ''
+          maxLength: 500
+      required:
+      - address
+      - city
+      - fullName
+      - phone
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 150
+        password:
+          type: string
+          maxLength: 200
+      required:
+      - email
+      - password
+    Match:
+      type: object
+      properties:
+        text:
+          type: string
+          maxLength: 1000
+      required:
+      - text
+    PatchedRespond:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/RespondStatusEnum'
+        response:
+          type: string
+          nullable: true
+          default: ''
+          maxLength: 3000
+    PatchedStatus:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/StatusStatusEnum'
+        note:
+          type: string
+          nullable: true
+          default: ''
+          maxLength: 255
+    PlaceOrder:
+      type: object
+      properties:
+        delivery:
+          $ref: '#/components/schemas/Delivery'
+      required:
+      - delivery
+    Recommend:
+      type: object
+      properties:
+        concepts:
+          type: array
+          items:
+            type: string
+        userLevel:
+          type: string
+        limit:
+          type: integer
+      required:
+      - concepts
+    Register:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+          minLength: 2
+        email:
+          type: string
+          format: email
+          maxLength: 150
+        phone:
+          type: string
+          maxLength: 25
+        password:
+          type: string
+      required:
+      - email
+      - name
+      - password
+      - phone
+    RejectPayment:
+      type: object
+      properties:
+        note:
+          type: string
+          maxLength: 255
+          minLength: 3
+      required:
+      - note
+    RespondStatusEnum:
+      enum:
+      - Pending
+      - In Progress
+      - Resolved
+      type: string
+      description: |-
+        * `Pending` - Pending
+        * `In Progress` - In Progress
+        * `Resolved` - Resolved
+    StatusStatusEnum:
+      enum:
+      - Processing
+      - Shipped
+      - Out for Delivery
+      - Delivered
+      type: string
+      description: |-
+        * `Processing` - Processing
+        * `Shipped` - Shipped
+        * `Out for Delivery` - Out for Delivery
+        * `Delivered` - Delivered
+    SubmitPayment:
+      type: object
+      properties:
+        transactionId:
+          type: string
+          maxLength: 100
+          minLength: 4
+        note:
+          type: string
+          nullable: true
+          default: ''
+          maxLength: 255
+      required:
+      - transactionId
+    VerifyPayment:
+      type: object
+      properties:
+        transactionId:
+          type: string
+          maxLength: 100
+          minLength: 4
+        amountReceived:
+          type: number
+          format: double
+          maximum: 100000000
+          minimum: 0
+        note:
+          type: string
+          nullable: true
+          default: ''
+          maxLength: 255
+      required:
+      - amountReceived
+      - transactionId
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

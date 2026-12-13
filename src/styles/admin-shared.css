@@ -1,0 +1,104 @@
+/* Shared by the admin screens that needed new controls (modals, buttons, forms, tabs).
+   All class names start with fl- so they cannot clash with the existing page styles. */
+.fl-btn {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent;
+  border-radius: 9px; padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+  font-family: "DM Sans", sans-serif; white-space: nowrap; transition: .15s;
+}
+.fl-btn:disabled { opacity: .55; cursor: not-allowed; }
+.fl-btn-primary { background: #6d3df5; color: #fff; }
+.fl-btn-primary:hover:not(:disabled) { background: #5425d6; }
+.fl-btn-light { background: #eee9ff; color: #5b31d1; }
+.fl-btn-light:hover:not(:disabled) { background: #e2daff; }
+.fl-btn-outline { background: #fff; border-color: #e3dfed; color: #17152b; }
+.fl-btn-outline:hover:not(:disabled) { background: #faf9ff; }
+.fl-btn-success { background: #edf8ef; color: #287a39; }
+.fl-btn-success:hover:not(:disabled) { background: #dcf1e0; }
+.fl-btn-danger { background: #fff0f0; color: #c0392b; }
+.fl-btn-danger:hover:not(:disabled) { background: #fde0e0; }
+.fl-btn-sm { padding: 6px 10px; font-size: 11px; }
+.fl-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.fl-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+
+.fl-alert { border-radius: 10px; padding: 11px 14px; font-size: 13px; margin-bottom: 16px; }
+.fl-alert-error { background: #fff0f0; color: #c0392b; border: 1px solid #f6d2d2; }
+.fl-alert-success { background: #edf8ef; color: #287a39; border: 1px solid #cfe9d4; }
+.fl-alert-info { background: #f1edff; color: #4b27b8; border: 1px solid #ddd3fb; }
+
+/* ---- modal */
+.fl-backdrop {
+  position: fixed; inset: 0; background: rgba(23, 21, 43, .55); z-index: 2000;
+  display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto;
+}
+.fl-modal {
+  background: #fff; border-radius: 16px; width: 100%; max-width: 560px; box-shadow: 0 25px 70px rgba(23, 21, 43, .3);
+  font-family: "DM Sans", sans-serif; color: #17152b;
+}
+.fl-modal-wide { max-width: 760px; }
+.fl-modal-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid #eeeaf7; }
+.fl-modal-head h3 { font-family: "Sora", sans-serif; font-size: 17px; margin: 0; }
+.fl-modal-x { border: none; background: transparent; font-size: 20px; color: #817d8f; cursor: pointer; }
+.fl-modal-body { padding: 20px 22px; }
+.fl-modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 22px 20px; }
+
+/* ---- form fields */
+.fl-field { margin-bottom: 14px; }
+.fl-field label { display: block; font-size: 12px; font-weight: 700; color: #17152b; margin-bottom: 5px; }
+.fl-field .fl-hint { font-size: 11px; color: #817d8f; margin-top: 4px; }
+.fl-input, .fl-select, .fl-textarea {
+  width: 100%; border: 1px solid #e3dfed; border-radius: 9px; padding: 10px 12px; font-size: 13px;
+  outline: none; background: #fff; font-family: "DM Sans", sans-serif; color: #17152b;
+}
+.fl-input:focus, .fl-select:focus, .fl-textarea:focus { border-color: #8c67f5; box-shadow: 0 0 0 3px #eee9ff; }
+.fl-textarea { min-height: 90px; resize: vertical; }
+.fl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .fl-row { grid-template-columns: 1fr; } }
+
+/* ---- key / value lists (used inside modals instead of tables) */
+.fl-kv { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; font-size: 13px; margin-bottom: 14px; }
+.fl-kv dt { color: #817d8f; font-weight: 600; margin: 0; }
+.fl-kv dd { margin: 0; word-break: break-word; }
+.fl-section-title { font-family: "Sora", sans-serif; font-size: 13px; margin: 18px 0 8px; color: #17152b; }
+.fl-line { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f0edf6; font-size: 13px; }
+.fl-line:last-child { border-bottom: none; }
+.fl-muted { color: #817d8f; font-size: 11px; }
+
+.fl-timeline { list-style: none; padding: 0; margin: 0; }
+.fl-timeline li { display: flex; gap: 10px; padding: 6px 0; font-size: 12px; }
+.fl-timeline .dot { width: 9px; height: 9px; border-radius: 50%; background: #6d3df5; margin-top: 5px; flex: none; }
+
+/* ---- status badges (admin) */
+.fl-badge { display: inline-block; padding: 5px 9px; border-radius: 12px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.fl-b-green { background: #edf8ef; color: #287a39; }
+.fl-b-amber { background: #fff3df; color: #a56200; }
+.fl-b-red { background: #fff0f0; color: #c0392b; }
+.fl-b-blue { background: #eaf2ff; color: #2456b5; }
+.fl-b-purple { background: #eee9ff; color: #5b31d1; }
+.fl-b-grey { background: #f0edf6; color: #625f70; }
+
+/* ---- report tabs */
+.fl-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.fl-tab { border: 1px solid #e3dfed; background: #fff; color: #625f70; padding: 8px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.fl-tab.active { background: #6d3df5; border-color: #6d3df5; color: #fff; }
+.fl-table-wrap { overflow-x: auto; border: 1px solid #eeeaf7; border-radius: 12px; background: #fff; }
+.fl-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.fl-table th { background: #faf9ff; color: #817d8f; font-size: 10px; text-transform: uppercase; letter-spacing: .6px; padding: 12px; text-align: left; white-space: nowrap; }
+.fl-table td { padding: 11px 12px; border-top: 1px solid #f0edf6; }
+.fl-table .num { text-align: right; }
+.fl-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.fl-summary div { background: #faf9ff; border: 1px solid #eeeaf7; border-radius: 12px; padding: 12px 14px; }
+.fl-summary small { display: block; color: #817d8f; font-size: 11px; }
+.fl-summary strong { font-family: "Sora", sans-serif; font-size: 17px; }
+
+/* ---- dashboard: 5 stat cards (Total Customers was missing from the original 4) */
+.page-admin-dashboard .stats-grid.stats-5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1250px) { .page-admin-dashboard .stats-grid.stats-5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 800px)  { .page-admin-dashboard .stats-grid.stats-5 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 550px)  { .page-admin-dashboard .stats-grid.stats-5 { grid-template-columns: 1fr; } }
+
+/* thumbnails in the admin books table */
+.fl-thumb { width: 38px; height: 50px; border-radius: 6px; background: #eee9ff; color: #6d3df5; display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
+.fl-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+@media print { .fl-tabs, .fl-btn { display: none !important; } }

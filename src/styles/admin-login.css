@@ -1,0 +1,136 @@
+/* NEW file - your original admin login was overwritten, so this is built
+   to match the FinLit admin colours. Replace with your own CSS if you like. */
+.page-admin-login {
+  min-height: 100vh;
+  background: #f7f5fc;
+  font-family: "DM Sans", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+
+  .admin-login-card {
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 36px;
+    box-shadow: 0 20px 60px rgba(38, 25, 91, 0.10);
+  }
+
+  .admin-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .admin-login-brand img {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    object-fit: contain;
+    background: #f1ecff;
+    padding: 6px;
+  }
+
+  .admin-login-brand strong {
+    display: block;
+    font-family: "Sora", sans-serif;
+    color: #17152b;
+    font-size: 20px;
+  }
+
+  .admin-login-brand span {
+    font-size: 12px;
+    color: #6d3df5;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-family: "Sora", sans-serif;
+    color: #17152b;
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .admin-login-sub {
+    color: #777387;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #17152b;
+  }
+
+  .form-control {
+    border: 1px solid #e4e0ed;
+    padding: 12px 14px;
+    border-radius: 9px;
+    box-shadow: none !important;
+  }
+
+  .form-control:focus {
+    border-color: #6d3df5;
+  }
+
+  .password-wrapper {
+    position: relative;
+  }
+
+  .password-wrapper input {
+    padding-right: 45px;
+  }
+
+  .password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #777387;
+    cursor: pointer;
+  }
+
+  .admin-login-btn {
+    width: 100%;
+    border: none;
+    background: #6d3df5;
+    color: #fff;
+    padding: 13px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.3s;
+    margin-top: 6px;
+  }
+
+  .admin-login-btn:hover {
+    background: #5425d6;
+  }
+
+  .admin-message {
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+  }
+
+  .admin-message.error { background: #fff0f0; color: #b42318; }
+  .admin-message.success { background: #eaf8f1; color: #16734b; }
+
+  .back-site {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #6d3df5;
+    text-decoration: none;
+    font-weight: 600;
+  }
+}
