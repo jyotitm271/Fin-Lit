@@ -1,11 +1,14 @@
 from django.urls import include, path, re_path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from django.contrib import admin
+from django.urls import path, include
 
 from core import views as core
 
 public = {"authentication_classes": [], "permission_classes": []}
 
 urlpatterns = [
+    path('admin/', admin.site.urls),
     path("api/health", core.health),
     path("api/schema", SpectacularAPIView.as_view(**public), name="schema"),
     path("api/docs", SpectacularSwaggerView.as_view(url_name="schema", **public)),

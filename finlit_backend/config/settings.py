@@ -36,23 +36,32 @@ def env_list(name, default):
     return [v.strip() for v in env(name, default).split(",") if v.strip()]
 
 
-DEBUG = env("DEBUG", "false").lower() == "true"
+DEBUG = env("DEBUG", "false")
 SECRET_KEY = env("DJANGO_SECRET_KEY")
-if len(SECRET_KEY) < 32:
-    raise ImproperlyConfigured(
-        "DJANGO_SECRET_KEY is missing or shorter than 32 characters. Generate one with: "
-        'python -c "import secrets; print(secrets.token_urlsafe(48))"'
-    )
-ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
+
+ALLOWED_HOSTS = env_list(
+    "DJANGO_ALLOWED_HOSTS",
+    ["localhost", "127.0.0.1"]
+)
+
 
 INSTALLED_APPS = [
+    # Django built-in applications
+    "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+
+    # Third-party applications
     "rest_framework",
     "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
     "django_filters",
     "drf_spectacular",
+
+    # FinLit applications
     "core",
     "accounts",
     "bookstore",
@@ -65,12 +74,27 @@ INSTALLED_APPS = [
     "reports",
 ]
 
+
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+
+    "django.contrib.sessions.middleware.SessionMiddleware",
+
     "corsheaders.middleware.CorsMiddleware",
-    "core.middleware.ApiMiddleware",
+
     "django.middleware.common.CommonMiddleware",
+
+    "django.middleware.csrf.CsrfViewMiddleware",
+
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+
+    "django.contrib.messages.middleware.MessageMiddleware",
+
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+
+    # Your custom middleware
+    "core.middleware.ApiMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -82,10 +106,10 @@ TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "HOST": env("DB_HOST", "localhost"),
-        "PORT": env("DB_PORT", "5432"),
-        "NAME": env("DB_NAME", "finlit_db"),
-        "USER": env("DB_USER", "finlit"),
+        "HOST": env("DB_HOST"),
+        "PORT": env("DB_PORT"),
+        "NAME": env("DB_NAME"),
+        "USER": env("DB_USER"),
         "PASSWORD": env("DB_PASSWORD"),
         "CONN_MAX_AGE": 60,
         "CONN_HEALTH_CHECKS": True,
@@ -104,7 +128,10 @@ PASSWORD_HASHERS = [
 USE_TZ = True
 TIME_ZONE = "Asia/Kathmandu"
 
-CORS_ALLOWED_ORIGINS = env_list("CLIENT_ORIGIN", "http://localhost:5173")
+CORS_ALLOWED_ORIGINS = env_list(
+    "CLIENT_ORIGIN",
+    ["http://localhost:5173"]
+)
 CORS_URLS_REGEX = r"^/(api|media)/.*$"
 CORS_ALLOW_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
 CORS_ALLOW_HEADERS = ["content-type", "authorization"]
@@ -115,9 +142,8 @@ MEDIA_ROOT = Path(env("MEDIA_ROOT") or BASE_DIR / "media")
 MEDIA_PUBLIC_BASE = env("MEDIA_PUBLIC_BASE").rstrip("/")
 DATA_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024
 
-TRUST_PROXY = env("TRUST_PROXY", "false").lower() == "true"
-if TRUST_PROXY:
-    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+TRUST_PROXY = env("TRUST_PROXY")
+
 
 # Set HTTPS_ONLY=true in production (behind TLS): redirects to https and enables HSTS.
 # CSRF middleware is intentionally absent: the API uses Authorization headers, never cookies.
@@ -163,3 +189,26 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "loggers": {"finlit": {"handlers": ["console"], "level": "INFO"}},
 }
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ],
+        },
+    },
+]
+
+# Static files (CSS, JavaScript, Images)
+STATIC_URL = "static/"
+
+# Media files uploaded by users
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"
